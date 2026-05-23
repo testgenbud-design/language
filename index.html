@@ -569,6 +569,7 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
 .ak-num { font-family: var(--ff); font-size: 9px; color: var(--green); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 6px; }
 .ak-ans { font-family: var(--ffd); font-size: 15px; font-weight: 600; color: var(--green); margin-bottom: 6px; }
 .ak-exp { font-family: var(--ffi); font-size: 13.5px; font-style: italic; color: var(--muted); line-height: 1.7; margin-top: 4px; }
+.ak-opt { font-family: var(--ff); font-size: 12.5px; color: var(--ink2); margin-top: 2px; }
 
 /* Full Paper */
 .full-paper-section { margin-bottom: 36px; }
@@ -670,25 +671,17 @@ const {useState,useRef,useEffect,useMemo}=React;
 
 const W1='https://mytst.app.n8n.cloud/webhook/language-teacher-gen';
 const W2='https://mytst.app.n8n.cloud/webhook/6309a8f0-7e27-4fdb-b9cd-ad4d1747298a';
-// ⚠ Replace with your actual WF3 webhook URL when ready
 const W3='https://mytst.app.n8n.cloud/webhook/REPLACE_WITH_WF3_WEBHOOK';
 
-const WF3_DELAY_MS = 6 * 60 * 60 * 1000; // 6 hours in milliseconds
+const WF3_DELAY_MS = 6 * 60 * 60 * 1000;
 
 function isValidEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim());}
 
 const PURPOSE=['Quick Test','Homework','Weekly Revision','Exam Practice'];
 
-// ─────────────────────────────────────────────────────────────────
-// TOPICS — broad, curriculum-agnostic, teacher-friendly labels.
-// Each entry is a starting point the teacher can customise via
-// the free-text "Custom Topic" field below.
-// Organised by language → skill area → CEFR band (A1/A2 | B1/B2 | C1/C2)
-// ─────────────────────────────────────────────────────────────────
 const TOPICS={
   French:{
     Grammar:[
-      // A1/A2 — foundation
       'Present tense (regular verbs)','Present tense (irregular verbs)',
       'Articles (definite, indefinite, partitive)','Negation',
       'Question forms','Possessive adjectives & pronouns',
@@ -696,32 +689,27 @@ const TOPICS={
       'Passé composé','Imparfait',
       'Near future (aller + infinitive)','Adjective agreement & placement',
       'Object pronouns (direct & indirect)','Comparative & superlative',
-      // B1/B2 — intermediate
       'Future simple','Conditional present',
       'Subjunctive (introduction & common uses)','Plus-que-parfait',
       'Relative pronouns (qui, que, dont, où)','Reported speech',
       'Passive voice','Gerund & present participle',
       'Cause & consequence connectors','Concession & opposition',
-      // C1/C2 — advanced
       'Subjunctive (advanced & literary uses)','Conditional past',
       'Indirect speech (all tenses)','Nominalization',
       'Formal & literary register','Complex syntax & inversion',
       'Stylistic variation','Discourse markers & cohesion',
     ],
     Vocabulary:[
-      // A1/A2
       'Family & relationships','Numbers, dates & time',
       'Colours, shapes & sizes','Home & everyday objects',
       'Food & drink','Weather & seasons',
       'Transport & travel basics','Clothes & shopping',
       'Body & health (basic)','Feelings & emotions',
-      // B1/B2
       'Work & careers','Education & school life',
       'Technology & media','Environment & nature',
       'Health & medicine','Travel & tourism',
       'Social issues & society','Culture, arts & leisure',
       'Common idioms & fixed expressions','Register (formal vs informal)',
-      // C1/C2
       'Business & economics','Politics & current affairs',
       'Academic vocabulary','Legal & administrative language',
       'Connotation, nuance & synonyms','Rhetorical devices',
@@ -747,7 +735,6 @@ const TOPICS={
   },
   German:{
     Grammar:[
-      // A1/A2
       'Present tense (regular & irregular verbs)','Noun gender & plural forms',
       'Definite & indefinite articles','Nominative & accusative case',
       'Dative case','Negation (nicht / kein)',
@@ -755,32 +742,27 @@ const TOPICS={
       'Separable & inseparable verbs','Imperative',
       'Reflexive verbs','Perfect tense (Perfekt)',
       'Simple past (Präteritum)','Possessive articles',
-      // B1/B2
       'Future tense (Futur I)','Konjunktiv II (present)',
       'Passive voice (Passiv)','Relative clauses',
       'Subordinate clauses & conjunctions','Adjective endings (all cases)',
       'Genitive case','Two-way prepositions',
       'Indirect speech','Konjunktiv II (past)',
-      // C1/C2
       'Extended participial phrases','Complex sentence structure',
       'Modal particles (doch, mal, ja…)','Nominalization',
       'Stylistic register variation','Konjunktiv I (indirect speech)',
       'Advanced word formation','Ellipsis & formal style',
     ],
     Vocabulary:[
-      // A1/A2
       'Family & social relationships','Numbers, time & dates',
       'Colours, shapes & everyday objects','Home & living',
       'Food, drink & restaurants','Weather & seasons',
       'Transport & getting around','Clothes & shopping',
       'Body & health (basic)','School subjects & classroom',
-      // B1/B2
       'Work, jobs & the workplace','Education & study',
       'Technology & digital life','Environment & sustainability',
       'Health & the human body','Travel & tourism',
       'Society & current issues','Culture, arts & free time',
       'Idioms & fixed expressions','Formal vs colloquial register',
-      // C1/C2
       'Business & economics','Politics & society',
       'Academic & scientific vocabulary','Legal & administrative language',
       'Connotation & lexical nuance','Rhetoric & stylistic devices',
@@ -806,7 +788,6 @@ const TOPICS={
   },
   English:{
     Grammar:[
-      // A1/A2
       'Present simple','Present continuous',
       'Past simple','Past continuous',
       'Future (going to / will)','Articles (a, an, the)',
@@ -814,33 +795,28 @@ const TOPICS={
       'Prepositions of time & place','Modal verbs (can, could, may, might, must, should)',
       'Comparatives & superlatives','Question forms',
       'There is / There are','Some, any, much, many, a lot of',
-      // B1/B2
       'Present perfect','Past perfect',
       'Future continuous & future perfect','First conditional',
       'Second conditional','Third conditional',
       'Passive voice','Reported speech',
       'Relative clauses','Gerunds & infinitives',
       'Phrasal verbs','Discourse markers & linking words',
-      // C1/C2
       'Mixed & inverted conditionals','Cleft sentences & inversion',
       'Advanced passive structures','Subjunctive mood',
       'Ellipsis & substitution','Nominalization',
       'Register & formality','Complex clause structures',
     ],
     Vocabulary:[
-      // A1/A2
       'Family & social relationships','Numbers, time & dates',
       'Colours, shapes & everyday objects','Home & living',
       'Food, drink & restaurants','Weather & seasons',
       'Transport & getting around','Clothes & shopping',
       'Body & health (basic)','School subjects & classroom',
-      // B1/B2
       'Work, jobs & the workplace','Education & study',
       'Technology & digital life','Environment & sustainability',
       'Health & medicine','Travel & tourism',
       'Society & current affairs','Culture, arts & free time',
       'Idioms & fixed expressions','Formal vs informal register',
-      // C1/C2
       'Business & economics','Politics & society',
       'Academic vocabulary (AWL)','Legal & professional language',
       'Connotation & lexical nuance','Rhetoric & stylistic devices',
@@ -883,48 +859,37 @@ const DIFFICULTIES=[
   {id:'hard_heavy',name:'Hard-Heavy',sub:'Mostly hard',bars:3},
 ];
 
-// ── Parsers (unchanged) ──────────────────────────────────────────
-function parseTest(raw){
-  let c=raw.replace(/^=\s*/,'').trim();
-  c=c.replace(/\n\s+([A-D][.)]\s)/g,'\n$1');
-  c=c.replace(/^[\s\S]*?(?=(?:\*{0,2}QUESTIONS?\*{0,2}:?\s*\n|^\s*1[.)]\s))/im,'').trim();
-  if(!c.match(/^(\*{0,2}QUESTIONS?|1[.)]\s)/i)){const f=c.indexOf('\n\n');if(f>0)c=c.slice(f).trim();}
-  c=c.replace(/^\*{0,2}QUESTIONS?:?\*{0,2}\s*\n/im,'').trim();
-  const cl=c.toLowerCase(),ak=cl.search(/answer\s*key/);
-  return{cleaned:c,questions:ak>0?c.slice(0,ak).trim():c,answerKey:ak>0?c.slice(ak).trim():''};
-}
+// ── Parsers ─────────────────────────────────────────────────────
 
-function renderQuestions(text){
-  if(!text)return null;
-  const norm=text.replace(/\n\s+([A-D][.)\s]\s)/g,'\n$1');
-  const blocks=norm.split(/\n(?=\d+[.)\s])/).filter(b=>b.trim());
-  if(!blocks.length)return <div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(text)}}/>;
-  return(
+// ── FIX 1: renderAnswerKey from structured questions array ──────
+// Takes the raw questions array from WF1 and renders proper answer key cards
+// even when explanation is empty string.
+function renderAnswerKeyFromQuestions(questions) {
+  if (!questions || !questions.length) return null;
+  return (
     <div>
-      {blocks.map((block,bi)=>{
-        const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);
-        const nm=lines[0].match(/^(\d+)[.)]\s*(.*)/);
-        if(!nm)return null;
-        const opts=[];
-        lines.slice(1).forEach(l=>{
-          const om=l.match(/^([A-D])[.)\s]\s*(.*)/i);
-          if(om)opts.push({label:om[1].toUpperCase(),text:om[2].trim()});
-        });
-        return(
-          <div key={bi} className="q-block">
-            <div className="q-num">Question {nm[1]}</div>
-            <div className="q-text">{nm[2]}</div>
-            {opts.length>0?(
-              <div className="q-opts">
-                {opts.map(o=>(
-                  <div key={o.label} className="q-opt">
-                    <span className="q-opt-label">{o.label}.</span>
-                    <span>{o.text}</span>
-                  </div>
-                ))}
+      {questions.map((q) => {
+        // Map option letter to full text
+        const optionMap = {
+          A: q.option_a || '',
+          B: q.option_b || '',
+          C: q.option_c || '',
+          D: q.option_d || '',
+        };
+        const ansLetter = (q.answer || '').toUpperCase();
+        const ansText = optionMap[ansLetter] || '';
+        return (
+          <div key={q.number} className="ak-block">
+            <div className="ak-num">Question {q.number}</div>
+            <div className="ak-ans">✓ {ansLetter}. {ansText}</div>
+            {q.explanation && q.explanation.trim() && (
+              <div className="ak-exp">{q.explanation}</div>
+            )}
+            {q.difficulty && (
+              <div style={{marginTop:'6px',fontFamily:'var(--ff)',fontSize:'9px',
+                letterSpacing:'1.5px',textTransform:'uppercase',color:'var(--muted2)'}}>
+                Difficulty: {q.difficulty}
               </div>
-            ):(
-              <div className="md-out" style={{marginTop:'8px'}} dangerouslySetInnerHTML={{__html:marked.parse(lines.slice(1).join('\n'))}}/>
             )}
           </div>
         );
@@ -933,56 +898,40 @@ function renderQuestions(text){
   );
 }
 
-function renderAnswerKey(text){
-  if(!text)return null;
-  const clean=text.replace(/^\*{0,2}ANSWER\s*KEY:?\*{0,2}\s*\n/im,'').trim();
-  const blocks=clean.split(/\n(?=\d+[.)\s])/).filter(b=>b.trim());
-  if(!blocks.length)return <div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(text)}}/>;
-  return(
+function renderQuestionsFromArray(questions) {
+  if (!questions || !questions.length) return null;
+  return (
     <div>
-      {blocks.map((block,bi)=>{
-        const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);
-        if(!lines.length)return null;
-        const nm=lines[0].match(/^(\d+)[.)\s]\s*(.*)/);
-        if(!nm)return null;
-        const qnum=nm[1];
-        let ans='',expLines=[];
-        lines.forEach((l,li)=>{
-          if(!ans){const am=l.match(/(?:^|Answer:\s*)([A-D])[.)\s]/i);if(am)ans=am[1].toUpperCase();}
-          if(l.match(/^Explanation:/i))expLines.push(l.replace(/^Explanation:\s*/i,''));
-          else if(li>0&&!l.match(/^[A-D][.)]/i)&&!l.match(/^Answer:/i)&&!l.match(/^\d+[.)]/)&&l.length>2)expLines.push(l);
-        });
-        return(
-          <div key={bi} className="ak-block">
-            <div className="ak-num">Question {qnum}</div>
-            {ans&&<div className="ak-ans">✓ Answer: {ans}</div>}
-            {expLines.length>0&&<div className="ak-exp">{expLines.join(' ').slice(0,400)}</div>}
+      {questions.map((q) => (
+        <div key={q.number} className="q-block">
+          <div className="q-num">Question {q.number}</div>
+          <div className="q-text">{q.question}</div>
+          <div className="q-opts">
+            {['A','B','C','D'].map(letter => {
+              const text = q[`option_${letter.toLowerCase()}`] || '';
+              if (!text) return null;
+              return (
+                <div key={letter} className="q-opt">
+                  <span className="q-opt-label">{letter}.</span>
+                  <span>{text}</span>
+                </div>
+              );
+            })}
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
   );
 }
 
-function renderFullPaper(result){
-  if(!result)return null;
-  const hasStructured=result.questions?.trim()&&result.answerKey?.trim();
-  if(hasStructured){
-    return(
-      <div>
-        <div className="full-paper-section">
-          <div className="full-paper-section-hd">Questions</div>
-          {renderQuestions(result.questions)||<div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.questions)}}/>}
-        </div>
-        <div className="full-paper-section">
-          <div className="full-paper-section-hd">Answer Key</div>
-          {renderAnswerKey(result.answerKey)||<div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.answerKey)}}/>}
-        </div>
-      </div>
-    );
-  }
-  if(result.cleaned)return <div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.cleaned)}}/>;
-  return null;
+function parseTest(raw){
+  let c=raw.replace(/^=\s*/,'').trim();
+  c=c.replace(/\n\s+([A-D][.)]\s)/g,'\n$1');
+  c=c.replace(/^[\s\S]*?(?=(?:\*{0,2}QUESTIONS?\*{0,2}:?\s*\n|^\s*1[.)]\s))/im,'').trim();
+  if(!c.match(/^(\*{0,2}QUESTIONS?|1[.)]\s)/i)){const f=c.indexOf('\n\n');if(f>0)c=c.slice(f).trim();}
+  c=c.replace(/^\*{0,2}QUESTIONS?:?\*{0,2}\s*\n/im,'').trim();
+  const cl=c.toLowerCase(),ak=cl.search(/answer\s*key/);
+  return{cleaned:c,questions:ak>0?c.slice(0,ak).trim():c,answerKey:ak>0?c.slice(ak).trim():''};
 }
 
 function getEmailState(email,touched){
@@ -1017,7 +966,6 @@ function App(){
   const [lang,setLang]=useState('');
   const [cefr,setCefr]=useState('');
   const [topicType,setTopicType]=useState('Grammar');
-  // topicMode: 'suggest' (pick from list) | 'custom' (free-text)
   const [topicMode,setTopicMode]=useState('suggest');
   const [topic,setTopic]=useState('');
   const [customTopicText,setCustomTopicText]=useState('');
@@ -1030,6 +978,8 @@ function App(){
   const [loading,setLoading]=useState(false);
   const [loadingStep,setLoadingStep]=useState(0);
   const [error,setError]=useState('');
+  // FIX: store raw questions array from WF1 separately for answer key rendering
+  const [rawQuestions,setRawQuestions]=useState(null);
   const [result,setResult]=useState(null);
   const [meta,setMeta]=useState(null);
   const [activeTab,setActiveTab]=useState('questions');
@@ -1041,7 +991,6 @@ function App(){
 
   const topicTypes=lang?Object.keys(TOPICS[lang]||{}):['Grammar','Vocabulary','Reading','Mixed'];
 
-  // flat list of suggestions for selected language+type (CEFR-agnostic now)
   const topicOpts=useMemo(()=>{
     if(!lang||!topicType)return[];
     const pool=TOPICS[lang]?.[topicType];
@@ -1049,7 +998,6 @@ function App(){
     return Array.isArray(pool)?pool:Object.values(pool).flat();
   },[lang,topicType]);
 
-  // resolved topic sent to API
   const resolvedTopic=topicMode==='custom'?customTopicText.trim():topic;
 
   useEffect(()=>{setTopic('');setCustomTopicText('');},[lang,topicType,topicMode]);
@@ -1067,7 +1015,7 @@ function App(){
       return;
     }
     setError('');setLoading(true);setLoadingStep(0);
-    setResult(null);setFormData(null);setFormError('');setWf3Scheduled(false);
+    setResult(null);setRawQuestions(null);setFormData(null);setFormError('');setWf3Scheduled(false);
 
     const s1=setTimeout(()=>setLoadingStep(1),3500);
     const s2=setTimeout(()=>setLoadingStep(2),6000);
@@ -1087,12 +1035,15 @@ function App(){
       const res=await fetch(W1,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       const raw=await res.text();
       if(!raw?.trim())throw new Error(`Empty response (status ${res.status})`);
-      let parsed,testId;
+      let parsed,testId,questionsArr=null;
       try{
         const j=JSON.parse(raw);
         const row=Array.isArray(j)?j[0]:j;
         testId=row.test_id||row['Test ID']||null;
+
+        // ── FIX: capture raw questions array for structured rendering ──
         if(row.questions&&Array.isArray(row.questions)&&row.questions.length>0){
+          questionsArr=row.questions;
           const qs=row.questions;
           let qt='';
           qs.forEach(q=>{
@@ -1102,6 +1053,7 @@ function App(){
             qt+='C) '+(q.option_c||q.options?.C||'')+'\n';
             qt+='D) '+(q.option_d||q.options?.D||'')+'\n\n';
           });
+          // Build answer key text as fallback only
           let ak='ANSWER KEY:\n\n';
           qs.forEach(q=>{
             ak+=q.number+'. Answer: '+(q.answer||'A')+'\n';
@@ -1116,6 +1068,7 @@ function App(){
       }catch(e){parsed=parseTest(raw);testId=null;}
       if(!parsed.questions&&!parsed.cleaned)throw new Error('Empty response — please try again.');
       setResult(parsed);
+      setRawQuestions(questionsArr);
       setMeta({...payload,test_id:testId});
       setLoadingStep(3);
       setTimeout(()=>resultRef.current?.scrollIntoView({behavior:'smooth',block:'start'}),400);
@@ -1123,39 +1076,40 @@ function App(){
     finally{clearTimeout(s1);clearTimeout(s2);setLoading(false);}
   }
 
-  // WF3 fire-and-forget: called internally after WF2 succeeds
-  async function scheduleAnalysis(testId,formCreatedAt){
-    try{
-      await fetch(W3,{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          test_id:testId,
-          teacher_email:email.trim().toLowerCase(),
-          form_created_at:formCreatedAt,
-          // n8n Wait node can use this to delay execution by 6 hours
-          run_after: new Date(formCreatedAt + WF3_DELAY_MS).toISOString(),
-          delay_ms: WF3_DELAY_MS,
-        }),
-      });
-      setWf3Scheduled(true);
-    }catch(err){
-      // non-blocking — WF3 scheduling failure shouldn't break the teacher's flow
-      console.warn('WF3 schedule failed (non-blocking):', err.message);
-    }
-  }
-
+  // ── FIX 2: createForm fires WF2 + WF3 simultaneously via Promise.all ──
   async function createForm(){
     if(!meta?.test_id){setFormError('No Test ID found — please regenerate.');return;}
     setFormLoading(true);setFormError('');
     const formCreatedAt=Date.now();
+
+    // ── FIX 3: WF3 payload includes test_id ──
+    const wf3Payload={
+      test_id: meta.test_id,
+      teacher_email: email.trim().toLowerCase(),
+      form_created_at: formCreatedAt,
+      run_after: new Date(formCreatedAt + WF3_DELAY_MS).toISOString(),
+      delay_ms: WF3_DELAY_MS,
+    };
+
+    const wf2Promise=fetch(W2,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({test_id:meta.test_id}),
+    });
+
+    const wf3Promise=fetch(W3,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(wf3Payload),
+    }).then(()=>{ setWf3Scheduled(true); })
+      .catch(err=>{ console.warn('WF3 schedule failed (non-blocking):', err.message); });
+
     try{
-      const res=await fetch(W2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({test_id:meta.test_id})});
-      const data=await res.json();
+      // Fire both simultaneously — WF3 is fire-and-forget, WF2 result drives the UI
+      const [wf2Res] = await Promise.all([wf2Promise, wf3Promise]);
+      const data=await wf2Res.json();
       if(data.form_link)data.form_link=data.form_link.replace(/^=+/,'');
       setFormData(data);
-      // ── Auto-schedule WF3 after form is successfully created ──
-      await scheduleAnalysis(meta.test_id,formCreatedAt);
     }catch(e){setFormError('Form creation failed: '+e.message);}
     finally{setFormLoading(false);}
   }
@@ -1177,6 +1131,42 @@ function App(){
     {id:'German',flag:'🇩🇪',native:'Deutsch'},
     {id:'English',flag:'🇬🇧',native:'English EFL'},
   ];
+
+  // ── FIX: render answer key — prefer structured array, fallback to text parser ──
+  function renderAnswerKeyTab(){
+    if(rawQuestions&&rawQuestions.length>0){
+      return renderAnswerKeyFromQuestions(rawQuestions);
+    }
+    if(result?.answerKey?.trim()){
+      return <div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.answerKey)}}/>;
+    }
+    return <p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>Answer key not found — please regenerate.</p>;
+  }
+
+  function renderQuestionsTab(){
+    if(rawQuestions&&rawQuestions.length>0){
+      return renderQuestionsFromArray(rawQuestions);
+    }
+    if(result?.questions?.trim()){
+      return <div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.questions)}}/>;
+    }
+    return <p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>No questions found — please regenerate.</p>;
+  }
+
+  function renderFullPaperTab(){
+    return(
+      <div>
+        <div className="full-paper-section">
+          <div className="full-paper-section-hd">Questions</div>
+          {renderQuestionsTab()}
+        </div>
+        <div className="full-paper-section">
+          <div className="full-paper-section-hd">Answer Key</div>
+          {renderAnswerKeyTab()}
+        </div>
+      </div>
+    );
+  }
 
   return(
     <>
@@ -1297,7 +1287,6 @@ function App(){
         </div>
         <div className="card-body">
 
-          {/* Topic type selector */}
           <div style={{marginBottom:'20px'}}>
             <label className="fl" style={{marginBottom:'10px'}}>Topic Area <span>*</span></label>
             <div style={{display:'flex',gap:'8px',flexWrap:'wrap'}}>
@@ -1317,7 +1306,6 @@ function App(){
             </div>
           </div>
 
-          {/* Topic mode toggle */}
           <div style={{marginBottom:'16px'}}>
             <label className="fl" style={{marginBottom:'8px'}}>How would you like to specify the topic? <span>*</span></label>
             <div className="topic-mode-tabs">
@@ -1509,33 +1497,22 @@ function App(){
           </div>
 
           <div className="tc">
-            {activeTab==='questions'&&(
-              result.questions?.trim()
-                ?(renderQuestions(result.questions)||<div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.questions)}}/>)
-                :<p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>No questions found — please regenerate.</p>
-            )}
-            {activeTab==='answerkey'&&(
-              result.answerKey?.trim()
-                ?(renderAnswerKey(result.answerKey)||<div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.answerKey)}}/>)
-                :<p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>Answer key not found — please regenerate.</p>
-            )}
-            {activeTab==='full'&&(
-              renderFullPaper(result)||
-              <p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>Nothing to display — please regenerate.</p>
-            )}
+            {activeTab==='questions' && renderQuestionsTab()}
+            {activeTab==='answerkey' && renderAnswerKeyTab()}
+            {activeTab==='full'      && renderFullPaperTab()}
           </div>
           <div style={{height:'32px',background:'linear-gradient(transparent, var(--parch))',marginTop:'-32px',pointerEvents:'none',position:'sticky',bottom:0}}/>
 
-          {/* Form panel — manual, teacher-triggered */}
+          {/* Form panel */}
           <div className="fp">
             <div>
               <div className="fp-title">Deliver via Google Form</div>
-              <div className="fp-sub">Happy with the questions? Create a self-marking quiz and share the link.</div>
+              <div className="fp-sub">Happy with the questions? Create a self-marking quiz and schedule the analysis report.</div>
             </div>
             <div style={{display:'flex',gap:'8px',alignItems:'center',flexWrap:'wrap'}}>
               {!formData&&(
                 <button className="btn-s forest" onClick={createForm} disabled={formLoading}>
-                  {formLoading?'Creating quiz…':'✦ Create Google Form'}
+                  {formLoading?'Creating quiz…':'✦ Create Google Form + Schedule Report'}
                 </button>
               )}
               {formData?.form_link&&(
@@ -1560,7 +1537,6 @@ function App(){
             </div>
           )}
 
-          {/* WF3 scheduled confirmation */}
           {wf3Scheduled&&(
             <div style={{padding:'0 28px 20px'}}>
               <div className="wf3-notice">
@@ -1592,7 +1568,7 @@ function App(){
         {[
           {n:'I',icon:'🖋',title:'Configure',desc:'Choose your language, CEFR level, topic area, and specific focus — or type exactly what you taught. Optionally add vocabulary from your last lesson.'},
           {n:'II',icon:'📜',title:'Generate & Review',desc:'Claude AI composes CEFR-calibrated MCQs in under 30 seconds. Review the questions, check the answer key, and only create the form when you\'re satisfied.'},
-          {n:'III',icon:'📬',title:'Deliver & Track',desc:'One click creates a self-marking Google Form. Share the link, collect responses, and receive a full performance report in your inbox — automatically, 6 hours later.'},
+          {n:'III',icon:'📬',title:'Deliver & Track',desc:'One click creates a self-marking Google Form and schedules your analysis report. Share the link, collect responses, and receive a full performance breakdown in your inbox automatically.'},
         ].map(c=>(
           <div key={c.n} className="how-card">
             <div className="how-n">Step {c.n}</div>
