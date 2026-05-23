@@ -205,7 +205,6 @@ body::after {
   font-family: var(--ff);
 }
 .flow-step.highlight .flow-step-label { color: var(--forest); font-weight: 600; }
-.flow-step.highlight .flow-step-icon { filter: none; }
 
 /* ── MAIN ── */
 .main { max-width: 1060px; margin: 0 auto; padding: 0 56px 80px; }
@@ -310,7 +309,6 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
 .field-hint.err-hint { color: var(--red); }
 .field-hint.ok-hint { color: var(--green); }
 .field-hint.warn-hint { color: var(--gold); }
-.field-hint.checking-hint { color: var(--muted2); }
 
 /* CEFR selector */
 .cefr-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 8px; }
@@ -353,6 +351,25 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
 .diff-btn.sel { border-color: var(--gold); background: var(--parch); box-shadow: 1px 1px 0 var(--gold), 2px 2px 0 var(--gold-dim); }
 .diff-btn.sel .diff-name { color: var(--forest); }
 
+/* Topic toggle */
+.topic-mode-tabs {
+  display: flex; gap: 0; margin-bottom: 16px;
+  border: 1px solid var(--linen); border-radius: 2px; overflow: hidden;
+}
+.topic-mode-tab {
+  flex: 1; padding: 9px 14px; cursor: pointer;
+  font-family: var(--ff); font-size: 10px; letter-spacing: 1.8px;
+  text-transform: uppercase; text-align: center;
+  color: var(--muted); background: var(--cream);
+  border: none; border-right: 1px solid var(--linen);
+  transition: all 0.15s;
+}
+.topic-mode-tab:last-child { border-right: none; }
+.topic-mode-tab.active {
+  background: var(--forest); color: var(--gold);
+}
+.topic-mode-tab:not(.active):hover { background: var(--parch); color: var(--ink); }
+
 /* Spell check notice */
 .spell-note {
   display: flex; align-items: flex-start; gap: 10px;
@@ -374,6 +391,17 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
 .trust-strip-text { font-family: var(--ffi); font-size: 13.5px; font-style: italic; color: var(--ink2); line-height: 1.5; }
 .trust-strip-text strong { font-style: normal; color: var(--forest); font-weight: 600; }
 
+/* WF3 scheduled notice */
+.wf3-notice {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 14px 18px; background: rgba(28,43,30,0.06);
+  border: 1px solid rgba(28,43,30,0.15); border-left: 3px solid var(--forest);
+  border-radius: 2px; margin-top: 14px;
+}
+.wf3-notice-icon { font-size: 16px; flex-shrink: 0; }
+.wf3-notice-text { font-family: var(--ffi); font-size: 13px; font-style: italic; color: var(--ink2); line-height: 1.65; }
+.wf3-notice-text strong { font-style: normal; color: var(--forest); font-weight: 600; }
+
 .div { height: 1px; background: var(--linen); margin: 8px 0 20px; }
 
 /* Generate button */
@@ -385,7 +413,7 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
   color: var(--gold); cursor: pointer; letter-spacing: 0.5px;
   display: flex; align-items: center; justify-content: center; gap: 12px;
   transition: all 0.25s;
-  box-shadow: 3px 3px 0 rgba(28,43,30,0.3), 0 0 0 0 rgba(184,150,12,0);
+  box-shadow: 3px 3px 0 rgba(28,43,30,0.3);
   position: relative; overflow: hidden;
 }
 .btn-gen::after {
@@ -441,8 +469,7 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
 .loading-seq-icon.spin { animation: spin 1.2s linear infinite; display: inline-block; }
 @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
 
-/* Loader */
-.lw { text-align: center; padding: 14px 0 4px; }
+/* Loader bar */
 .lb { height: 1px; background: var(--linen); overflow: hidden; margin-bottom: 14px; }
 .lf {
   height: 100%;
@@ -450,14 +477,10 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
   animation: lscan 2s ease-in-out infinite; width: 45%;
 }
 @keyframes lscan { 0%{margin-left:-45%;} 100%{margin-left:145%;} }
-.lt {
-  font-family: var(--ffi); font-size: 14px; font-style: italic;
-  color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 8px;
-}
 .blink { animation: blink 1.2s step-end infinite; }
 @keyframes blink { 50%{opacity:0;} }
 
-/* Error/warning */
+/* Error */
 .err {
   padding: 12px 16px; background: var(--red-dim);
   border: 1px solid rgba(139,32,32,0.2); border-left: 3px solid var(--red);
@@ -473,15 +496,13 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
   display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 14px;
 }
 .res-title { font-family: var(--ffd); font-size: 24px; font-weight: 600; color: var(--ink); }
-.res-title em { font-style: italic; color: var(--forest); }
 .badge-ok {
-  font-family: var(--ff); font-size: 9px; font-weight: 400;
+  font-family: var(--ff); font-size: 9px;
   letter-spacing: 2px; text-transform: uppercase;
   color: var(--green); background: var(--green-dim);
   border: 1px solid rgba(45,90,39,0.2); padding: 4px 10px; border-radius: 2px;
 }
 
-/* Delivery confirmation */
 .delivery-confirm {
   margin: 0 28px 20px;
   border: 1px solid rgba(45,90,39,0.2); border-left: 3px solid var(--green);
@@ -536,9 +557,7 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
   padding: 9px 14px; border-radius: 2px; font-family: var(--ff); font-size: 13.5px;
   background: var(--parch); border: 1px solid var(--linen);
   color: var(--ink2); display: flex; align-items: flex-start; gap: 12px;
-  transition: border-color 0.1s;
 }
-.q-opt:hover { border-color: var(--linen2); }
 .q-opt-label { font-family: var(--ffd); font-size: 13px; font-weight: 700; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
 
 /* Answer key */
@@ -552,7 +571,6 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
 .ak-exp { font-family: var(--ffi); font-size: 13.5px; font-style: italic; color: var(--muted); line-height: 1.7; margin-top: 4px; }
 
 /* Full Paper */
-.full-paper { }
 .full-paper-section { margin-bottom: 36px; }
 .full-paper-section-hd {
   font-family: var(--ff); font-size: 9px; letter-spacing: 3px;
@@ -562,7 +580,7 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
 }
 .full-paper-section-hd::before { content: '✦'; font-size: 8px; }
 
-/* Markdown fallback */
+/* Markdown */
 .md-out strong { color: var(--ink); font-weight: 600; }
 .md-out h1,.md-out h2,.md-out h3 {
   font-family: var(--ff); font-size: 10px; letter-spacing: 2.5px;
@@ -648,121 +666,205 @@ textarea.ti { resize: vertical; min-height: 90px; line-height: 1.7; }
 <body>
 <div id="root"></div>
 <script type="text/babel">
-const {useState,useRef,useEffect}=React;
+const {useState,useRef,useEffect,useMemo}=React;
 
 const W1='https://mytst.app.n8n.cloud/webhook/language-teacher-gen';
 const W2='https://mytst.app.n8n.cloud/webhook/6309a8f0-7e27-4fdb-b9cd-ad4d1747298a';
+// ⚠ Replace with your actual WF3 webhook URL when ready
+const W3='https://mytst.app.n8n.cloud/webhook/REPLACE_WITH_WF3_WEBHOOK';
 
-function isValidEmail(email){
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
-}
+const WF3_DELAY_MS = 6 * 60 * 60 * 1000; // 6 hours in milliseconds
+
+function isValidEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim());}
 
 const PURPOSE=['Quick Test','Homework','Weekly Revision','Exam Practice'];
 
-// Topics split by CEFR band: beginner (A1/A2), intermediate (B1/B2), advanced (C1/C2)
+// ─────────────────────────────────────────────────────────────────
+// TOPICS — broad, curriculum-agnostic, teacher-friendly labels.
+// Each entry is a starting point the teacher can customise via
+// the free-text "Custom Topic" field below.
+// Organised by language → skill area → CEFR band (A1/A2 | B1/B2 | C1/C2)
+// ─────────────────────────────────────────────────────────────────
 const TOPICS={
   French:{
-    Grammar:{
-      'A1':['Présent de l\'indicatif (verbes réguliers)','Articles définis et indéfinis','Pronoms personnels sujets','Négation simple (ne...pas)','Questions simples','Adjectifs possessifs','Impératif (formes simples)','Prépositions de lieu basiques'],
-      'A2':['Passé composé (être/avoir)','Imparfait (introduction)','Futur proche (aller + infinitif)','Articles partitifs','Adjectifs qualificatifs','Comparatif simple','Pronoms toniques','Prépositions de temps'],
-      'B1':['Futur simple','Conditionnel présent','Subjonctif présent (introduction)','Plus-que-parfait','Pronoms relatifs (qui, que, dont)','Discours indirect (présent)','La voix passive (présent)','Comparatif et superlatif avancé'],
-      'B2':['Subjonctif (usages avancés)','Passé simple (reconnaissance)','Conditionnel passé','Discours indirect (passé)','La voix passive (tous les temps)','Les gallicismes (être en train de, venir de)','Pronoms démonstratifs avancés','Gérondif'],
-      'C1':['Style soutenu et registres','Tournures impersonnelles avancées','Subjonctif imparfait','Concordance des temps','Nominalisation','Euphémismes et périphrases','Argumentation formelle','Nuances modales avancées'],
-      'C2':['Maîtrise stylistique complète','Registres littéraires','Constructions syntaxiques complexes','Ellipses et implicature','Langue des textes officiels','Rhétorique et figures de style','Connotations lexicales fines','Variation diatopique']
-    },
-    Vocabulary:{
-      'A1':['La famille immédiate','Les chiffres 1–100','Les couleurs de base','La maison (pièces essentielles)','La nourriture du quotidien','Les jours et les mois','Le corps humain (parties principales)','Les animaux familiers'],
-      'A2':['Les vêtements et la mode basique','Les transports courants','Les professions communes','La ville (lieux essentiels)','Les loisirs simples','La météo et les saisons','Les sports populaires','Les émotions courantes'],
-      'B1':['Vocabulaire des voyages','Nature et environnement','Technologies du quotidien','Santé et médecine','Éducation et école','Les médias','Expressions idiomatiques fréquentes','Le monde du travail'],
-      'B2':['Registres formel/informel','Synonymes et antonymes avancés','Vocabulaire politique et social','Économie et finance de base','Culture et arts','Vocabulaire des sciences','Expressions figées et collocations','Nuances de sens proches'],
-      'C1':['Langue des affaires et du droit','Vocabulaire académique','Figures de style et rhétorique','Archaïsmes et néologismes','Vocabulaire de la diplomatie','Connotations culturelles','Terminologie spécialisée','Registre littéraire'],
-      'C2':['Nuances lexicales extrêmes','Langue de spécialité avancée','Jargon académique et scientifique','Expressions rares et soutenues','Dialectes et régionalismes','Étymologie et formation des mots','Ironie et sous-entendu','Intertextualité']
-    },
-    Reading:{
-      'A1':['Panneau ou affiche simple','Dialogue de présentation','Menu ou programme','Message court (SMS/note)','Formulaire simplifié'],
-      'A2':['Texte narratif simple','Article très court','Lettre informelle','Description de lieu','Recette basique'],
-      'B1':['Article de presse court','Lettre formelle','Biographie simple','Blog ou post informel','Programme d\'événement'],
-      'B2':['Article d\'opinion','Lettre de réclamation formelle','Extrait littéraire adapté','Reportage','Interview journalistique'],
-      'C1':['Essai argumentatif','Texte littéraire authentique','Discours officiel','Article spécialisé','Éditorial de presse nationale'],
-      'C2':['Œuvre littéraire complexe','Texte philosophique','Document juridique','Analyse critique','Texte de langue soutenue']
-    },
-    Mixed:{
-      'A1':['Révision complète A1','Préparation DELF A1'],
-      'A2':['Révision complète A2','Préparation DELF A2'],
-      'B1':['Révision complète B1','Préparation DELF B1'],
-      'B2':['Révision complète B2','Préparation DELF B2'],
-      'C1':['Révision complète C1','Préparation DALF C1'],
-      'C2':['Révision complète C2','Préparation DALF C2']
-    }
+    Grammar:[
+      // A1/A2 — foundation
+      'Present tense (regular verbs)','Present tense (irregular verbs)',
+      'Articles (definite, indefinite, partitive)','Negation',
+      'Question forms','Possessive adjectives & pronouns',
+      'Imperative','Basic prepositions',
+      'Passé composé','Imparfait',
+      'Near future (aller + infinitive)','Adjective agreement & placement',
+      'Object pronouns (direct & indirect)','Comparative & superlative',
+      // B1/B2 — intermediate
+      'Future simple','Conditional present',
+      'Subjunctive (introduction & common uses)','Plus-que-parfait',
+      'Relative pronouns (qui, que, dont, où)','Reported speech',
+      'Passive voice','Gerund & present participle',
+      'Cause & consequence connectors','Concession & opposition',
+      // C1/C2 — advanced
+      'Subjunctive (advanced & literary uses)','Conditional past',
+      'Indirect speech (all tenses)','Nominalization',
+      'Formal & literary register','Complex syntax & inversion',
+      'Stylistic variation','Discourse markers & cohesion',
+    ],
+    Vocabulary:[
+      // A1/A2
+      'Family & relationships','Numbers, dates & time',
+      'Colours, shapes & sizes','Home & everyday objects',
+      'Food & drink','Weather & seasons',
+      'Transport & travel basics','Clothes & shopping',
+      'Body & health (basic)','Feelings & emotions',
+      // B1/B2
+      'Work & careers','Education & school life',
+      'Technology & media','Environment & nature',
+      'Health & medicine','Travel & tourism',
+      'Social issues & society','Culture, arts & leisure',
+      'Common idioms & fixed expressions','Register (formal vs informal)',
+      // C1/C2
+      'Business & economics','Politics & current affairs',
+      'Academic vocabulary','Legal & administrative language',
+      'Connotation, nuance & synonyms','Rhetorical devices',
+      'Neologisms & loanwords','Specialised / technical vocabulary',
+    ],
+    Reading:[
+      'Simple notices, signs & messages','Short everyday dialogues',
+      'Menus, schedules & forms','Informal letters & emails',
+      'Short news articles','Blog posts & social media',
+      'Formal letters & complaints','Opinion pieces & editorials',
+      'Literary extracts (adapted)','Authentic literary texts',
+      'Specialist & academic articles','Official documents & speeches',
+    ],
+    Mixed:[
+      'Full level revision (A1)','Full level revision (A2)',
+      'Full level revision (B1)','Full level revision (B2)',
+      'Full level revision (C1)','Full level revision (C2)',
+      'DELF A1 preparation','DELF A2 preparation',
+      'DELF B1 preparation','DELF B2 preparation',
+      'DALF C1 preparation','DALF C2 preparation',
+      'Mixed grammar & vocabulary','Mixed skills (reading + grammar)',
+    ],
   },
   German:{
-    Grammar:{
-      'A1':['Präsens (Gegenwart) – regelmäßige Verben','Nominativ und Akkusativ','Bestimmter Artikel','Unbestimmter Artikel','Verneinung (nicht/kein)','Personalpronomen','Modalverben (können, müssen)','W-Fragen'],
-      'A2':['Perfekt','Dativ','Possessivartikel','Trennbare Verben','Imperativ','Präpositionen mit Akkusativ','Präpositionen mit Dativ','Komparativ einfach'],
-      'B1':['Präteritum','Konjunktiv II (Gegenwart)','Passiv Präsens','Relativsätze','Nebensätze (weil, dass, wenn)','Adjektivdeklination','Futur I','Reflexive Verben'],
-      'B2':['Konjunktiv II (Vergangenheit)','Passiv Perfekt','Genitiv','Zwei-Wege-Präpositionen','Untrennbare Verben','Indirekte Rede','Konzessivsätze','Nominalisierung'],
-      'C1':['Erweiterte Partizipialkonstruktionen','Stilistische Variation','Modalpartikeln','Komplexe Satzgefüge','Formeller Schreibstil','Konjunktiv I (Indirekte Rede)','Wortbildung fortgeschritten','Ellipsen'],
-      'C2':['Literarische Syntax','Archaische Formen','Idiomatische Präzision','Rhetorische Stilmittel','Varietäten des Deutschen','Akademisches Schreiben','Komplexe Nominalphrasen','Sprachkritik']
-    },
-    Vocabulary:{
-      'A1':['Familie und Verwandtschaft','Zahlen und Mengen','Farben und Formen','Haus und Wohnbereich','Alltagsessen','Wochentage und Monate','Körperteile','Haustiere'],
-      'A2':['Kleidung und Einkaufen','Öffentliche Verkehrsmittel','Häufige Berufe','Stadt und Wegbeschreibung','Freizeitaktivitäten','Wetter und Jahreszeiten','Schule und Schulfächer','Gefühle ausdrücken'],
-      'B1':['Reisen und Tourismus','Natur und Umwelt','Technologie im Alltag','Gesundheit und Arztbesuch','Arbeit und Bewerbung','Medien und Nachrichten','Idiome der Alltagssprache','Kultur und Veranstaltungen'],
-      'B2':['Register: formell/informell','Synonyme und Antonyme','Politik und Gesellschaft','Wirtschaft und Finanzen','Bildung und Wissenschaft','Kollokationen und feste Ausdrücke','Fachvokabular Basis','Sprachliche Nuancen'],
-      'C1':['Akademisches Deutsch','Rechts- und Wirtschaftssprache','Bildungssprache','Rhetorische Mittel','Neologismen und Anglizismen','Fachterminologie','Kulturelle Konnotationen','Diplomatische Sprache'],
-      'C2':['Extreme Nuancen','Seltene und gehobene Ausdrücke','Dialekte und Soziolekte','Sprachhistorische Bezüge','Ironie und Subtext','Wissenschaftssprache','Literarisches Vokabular','Intertextualität']
-    },
-    Reading:{
-      'A1':['Einfaches Schild oder Plakat','Kurzgespräch Alltag','Speisekarte oder Programm','Kurze Nachricht (SMS)','Einfaches Formular'],
-      'A2':['Einfacher Erzähltext','Sehr kurzer Artikel','Informeller Brief','Ortsbeschreibung','Einfaches Rezept'],
-      'B1':['Kurzer Zeitungsartikel','Formeller Brief','Einfache Biographie','Blogbeitrag','Veranstaltungsprogramm'],
-      'B2':['Meinungsartikel','Formelle Beschwerde','Adaptierter Literaturtext','Reportage','Journalistisches Interview'],
-      'C1':['Argumentativer Essay','Authentischer Literaturtext','Offizieller Diskurs','Fachtext','Leitartikel'],
-      'C2':['Komplexes literarisches Werk','Philosophischer Text','Rechtsdokument','Kritische Analyse','Gehobener Sprachtext']
-    },
-    Mixed:{
-      'A1':['Vollständige Wiederholung A1','Vorbereitung Goethe A1'],
-      'A2':['Vollständige Wiederholung A2','Vorbereitung Goethe A2'],
-      'B1':['Vollständige Wiederholung B1','Vorbereitung Goethe B1'],
-      'B2':['Vollständige Wiederholung B2','Vorbereitung Goethe B2'],
-      'C1':['Vollständige Wiederholung C1','Vorbereitung Goethe C1'],
-      'C2':['Vollständige Wiederholung C2','Vorbereitung Goethe C2']
-    }
+    Grammar:[
+      // A1/A2
+      'Present tense (regular & irregular verbs)','Noun gender & plural forms',
+      'Definite & indefinite articles','Nominative & accusative case',
+      'Dative case','Negation (nicht / kein)',
+      'Question words & word order','Modal verbs (können, müssen, wollen…)',
+      'Separable & inseparable verbs','Imperative',
+      'Reflexive verbs','Perfect tense (Perfekt)',
+      'Simple past (Präteritum)','Possessive articles',
+      // B1/B2
+      'Future tense (Futur I)','Konjunktiv II (present)',
+      'Passive voice (Passiv)','Relative clauses',
+      'Subordinate clauses & conjunctions','Adjective endings (all cases)',
+      'Genitive case','Two-way prepositions',
+      'Indirect speech','Konjunktiv II (past)',
+      // C1/C2
+      'Extended participial phrases','Complex sentence structure',
+      'Modal particles (doch, mal, ja…)','Nominalization',
+      'Stylistic register variation','Konjunktiv I (indirect speech)',
+      'Advanced word formation','Ellipsis & formal style',
+    ],
+    Vocabulary:[
+      // A1/A2
+      'Family & social relationships','Numbers, time & dates',
+      'Colours, shapes & everyday objects','Home & living',
+      'Food, drink & restaurants','Weather & seasons',
+      'Transport & getting around','Clothes & shopping',
+      'Body & health (basic)','School subjects & classroom',
+      // B1/B2
+      'Work, jobs & the workplace','Education & study',
+      'Technology & digital life','Environment & sustainability',
+      'Health & the human body','Travel & tourism',
+      'Society & current issues','Culture, arts & free time',
+      'Idioms & fixed expressions','Formal vs colloquial register',
+      // C1/C2
+      'Business & economics','Politics & society',
+      'Academic & scientific vocabulary','Legal & administrative language',
+      'Connotation & lexical nuance','Rhetoric & stylistic devices',
+      'Anglicisms & neologisms','Specialised / technical vocabulary',
+    ],
+    Reading:[
+      'Simple notices, signs & messages','Short everyday dialogues',
+      'Menus, timetables & forms','Informal letters & emails',
+      'Short news articles','Blog posts & social media',
+      'Formal letters & complaints','Opinion pieces & editorials',
+      'Literary extracts (adapted)','Authentic literary texts',
+      'Specialist & academic articles','Official documents & speeches',
+    ],
+    Mixed:[
+      'Full level revision (A1)','Full level revision (A2)',
+      'Full level revision (B1)','Full level revision (B2)',
+      'Full level revision (C1)','Full level revision (C2)',
+      'Goethe A1 preparation','Goethe A2 preparation',
+      'Goethe B1 preparation','Goethe B2 preparation',
+      'Goethe C1 preparation','Goethe C2 preparation',
+      'Mixed grammar & vocabulary','Mixed skills (reading + grammar)',
+    ],
   },
   English:{
-    Grammar:{
-      'A1':['Present Simple (to be, have)','Present Simple (regular verbs)','Indefinite and definite articles','Plural nouns','Basic question forms','There is / There are','Prepositions of place','Can / Can\'t'],
-      'A2':['Present Continuous','Past Simple (regular verbs)','Past Simple (irregular verbs)','Future with going to','Countable and uncountable nouns','Comparatives','Some / Any','Object pronouns'],
-      'B1':['Present Perfect','Future Simple (will)','First Conditional','Second Conditional','Modal Verbs (must, should, might)','Passive Voice (present)','Reported Speech (basics)','Gerunds and Infinitives'],
-      'B2':['Third Conditional','Past Perfect','Passive (all tenses)','Reported Speech (advanced)','Relative Clauses','Modal Verbs (advanced)','Phrasal Verbs','Linking Words and Discourse Markers'],
-      'C1':['Complex conditionals and mixed conditionals','Inversion for emphasis','Cleft sentences','Nominalization','Subjunctive mood','Advanced passive constructions','Ellipsis and substitution','Register and formality'],
-      'C2':['Subtle modal distinctions','Stylistic grammar choices','Archaic and literary structures','Pragmatics and implicature','Syntactic complexity','Academic discourse grammar','Rhetorical devices','Idiomatic precision']
-    },
-    Vocabulary:{
-      'A1':['Family and relationships (basic)','Numbers and colours','Body parts','Everyday objects','Food and drink (basics)','Days and months','Common adjectives','Classroom language'],
-      'A2':['Clothes and shopping','Town and directions','Common jobs','Free time and hobbies','Weather and seasons','Transport basics','Feelings and states','School subjects'],
-      'B1':['Travel and tourism','Health and the body','Technology in daily life','Work and careers','Education','Media and news','Common idioms','Environment basics'],
-      'B2':['Formal vs informal register','Synonyms and antonyms','Politics and society','Business and finance (basic)','Collocations and fixed phrases','Academic vocabulary','Cultural references','Connotation and nuance'],
-      'C1':['Academic and professional vocabulary','Legal and business language','Rhetorical devices','Neologisms and loanwords','Advanced idioms','Specialised terminology','Cultural connotation','Diplomatic language'],
-      'C2':['Extreme lexical nuance','Rare and elevated expressions','Dialects and sociolects','Etymology and word formation','Irony and subtext','Scientific and academic register','Literary vocabulary','Intertextuality']
-    },
-    Reading:{
-      'A1':['Simple sign or notice','Short everyday dialogue','Menu or schedule','Short message or note','Simple form'],
-      'A2':['Short narrative passage','Very short news item','Informal letter or email','Place description','Simple instructions'],
-      'B1':['Short news article','Formal letter or email','Simple biography','Blog or informal post','Event programme'],
-      'B2':['Opinion piece','Formal complaint letter','Adapted literary extract','Report or feature article','Journalistic interview'],
-      'C1':['Argumentative essay','Authentic literary text','Official speech or address','Specialist article','Newspaper editorial'],
-      'C2':['Complex literary work','Philosophical text','Legal document','Critical analysis','Elevated register text']
-    },
-    Mixed:{
-      'A1':['Full A1 revision','Cambridge Starters preparation'],
-      'A2':['Full A2 revision','Cambridge KET A2 preparation'],
-      'B1':['Full B1 revision','Cambridge PET B1 preparation'],
-      'B2':['Full B2 revision','Cambridge FCE B2 preparation'],
-      'C1':['Full C1 revision','Cambridge CAE C1 preparation'],
-      'C2':['Full C2 revision','Cambridge CPE C2 preparation']
-    }
-  }
+    Grammar:[
+      // A1/A2
+      'Present simple','Present continuous',
+      'Past simple','Past continuous',
+      'Future (going to / will)','Articles (a, an, the)',
+      'Countable & uncountable nouns','Adjectives & adverbs',
+      'Prepositions of time & place','Modal verbs (can, could, may, might, must, should)',
+      'Comparatives & superlatives','Question forms',
+      'There is / There are','Some, any, much, many, a lot of',
+      // B1/B2
+      'Present perfect','Past perfect',
+      'Future continuous & future perfect','First conditional',
+      'Second conditional','Third conditional',
+      'Passive voice','Reported speech',
+      'Relative clauses','Gerunds & infinitives',
+      'Phrasal verbs','Discourse markers & linking words',
+      // C1/C2
+      'Mixed & inverted conditionals','Cleft sentences & inversion',
+      'Advanced passive structures','Subjunctive mood',
+      'Ellipsis & substitution','Nominalization',
+      'Register & formality','Complex clause structures',
+    ],
+    Vocabulary:[
+      // A1/A2
+      'Family & social relationships','Numbers, time & dates',
+      'Colours, shapes & everyday objects','Home & living',
+      'Food, drink & restaurants','Weather & seasons',
+      'Transport & getting around','Clothes & shopping',
+      'Body & health (basic)','School subjects & classroom',
+      // B1/B2
+      'Work, jobs & the workplace','Education & study',
+      'Technology & digital life','Environment & sustainability',
+      'Health & medicine','Travel & tourism',
+      'Society & current affairs','Culture, arts & free time',
+      'Idioms & fixed expressions','Formal vs informal register',
+      // C1/C2
+      'Business & economics','Politics & society',
+      'Academic vocabulary (AWL)','Legal & professional language',
+      'Connotation & lexical nuance','Rhetoric & stylistic devices',
+      'Neologisms & loanwords','Specialised / technical vocabulary',
+    ],
+    Reading:[
+      'Simple notices, signs & messages','Short everyday dialogues',
+      'Menus, timetables & forms','Informal letters & emails',
+      'Short news articles','Blog posts & social media',
+      'Formal letters & complaints','Opinion pieces & editorials',
+      'Literary extracts (adapted)','Authentic literary texts',
+      'Specialist & academic articles','Official documents & speeches',
+    ],
+    Mixed:[
+      'Full level revision (A1)','Full level revision (A2)',
+      'Full level revision (B1)','Full level revision (B2)',
+      'Full level revision (C1)','Full level revision (C2)',
+      'Cambridge Starters / Movers preparation','Cambridge KET (A2) preparation',
+      'Cambridge PET (B1) preparation','Cambridge FCE (B2) preparation',
+      'Cambridge CAE (C1) preparation','Cambridge CPE (C2) preparation',
+      'IELTS Academic preparation','TOEFL preparation',
+      'Mixed grammar & vocabulary','Mixed skills (reading + grammar)',
+    ],
+  },
 };
 
 const CEFR=[
@@ -771,16 +873,17 @@ const CEFR=[
   {level:'B1',desc:'Intermediate'},
   {level:'B2',desc:'Upper-Int.'},
   {level:'C1',desc:'Advanced'},
-  {level:'C2',desc:'Mastery'}
+  {level:'C2',desc:'Mastery'},
 ];
 
 const DIFFICULTIES=[
   {id:'balanced',name:'Balanced',sub:'Even spread',bars:2},
   {id:'exam',name:'Exam Mode',sub:'Weighted hard',bars:4},
   {id:'easy_heavy',name:'Easy-Heavy',sub:'Mostly easy',bars:1},
-  {id:'hard_heavy',name:'Hard-Heavy',sub:'Mostly hard',bars:3}
+  {id:'hard_heavy',name:'Hard-Heavy',sub:'Mostly hard',bars:3},
 ];
 
+// ── Parsers (unchanged) ──────────────────────────────────────────
 function parseTest(raw){
   let c=raw.replace(/^=\s*/,'').trim();
   c=c.replace(/\n\s+([A-D][.)]\s)/g,'\n$1');
@@ -863,10 +966,10 @@ function renderAnswerKey(text){
 
 function renderFullPaper(result){
   if(!result)return null;
-  const hasStructured=result.questions&&result.questions.trim()&&result.answerKey&&result.answerKey.trim();
+  const hasStructured=result.questions?.trim()&&result.answerKey?.trim();
   if(hasStructured){
     return(
-      <div className="full-paper">
+      <div>
         <div className="full-paper-section">
           <div className="full-paper-section-hd">Questions</div>
           {renderQuestions(result.questions)||<div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.questions)}}/>}
@@ -878,30 +981,26 @@ function renderFullPaper(result){
       </div>
     );
   }
-  if(result.cleaned){
-    return <div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.cleaned)}}/>;
-  }
+  if(result.cleaned)return <div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.cleaned)}}/>;
   return null;
 }
 
-// Email state machine
-function getEmailState(email, touched){
-  if(!touched||!email.trim()) return 'idle';
-  if(!isValidEmail(email)) return 'invalid';
+function getEmailState(email,touched){
+  if(!touched||!email.trim())return 'idle';
+  if(!isValidEmail(email))return 'invalid';
   return 'verified';
 }
 
 function LoadingSequence({step}){
   const steps=[
-    {icon:'⚙',label:'Generating your test…'},
-    {icon:'📋',label:'Creating Google Form…'},
-    {icon:'📡',label:'Setting up response tracking…'},
+    {label:'Generating your test questions…'},
+    {label:'Saving to your records…'},
+    {label:'Finalising output…'},
   ];
   return(
     <div className="loading-seq">
       {steps.map((s,i)=>{
-        const done=i<step;
-        const active=i===step;
+        const done=i<step,active=i===step;
         return(
           <div key={i} className={`loading-seq-step ${done?'done':active?'active':''}`}>
             <span className="loading-seq-icon">{done?'✓':active?<span className="spin">◌</span>:'○'}</span>
@@ -913,11 +1012,15 @@ function LoadingSequence({step}){
   );
 }
 
+// ── Main App ─────────────────────────────────────────────────────
 function App(){
   const [lang,setLang]=useState('');
   const [cefr,setCefr]=useState('');
   const [topicType,setTopicType]=useState('Grammar');
+  // topicMode: 'suggest' (pick from list) | 'custom' (free-text)
+  const [topicMode,setTopicMode]=useState('suggest');
   const [topic,setTopic]=useState('');
+  const [customTopicText,setCustomTopicText]=useState('');
   const [purpose,setPurpose]=useState('Quick Test');
   const [difficulty,setDifficulty]=useState('balanced');
   const [numQ,setNumQ]=useState('');
@@ -933,52 +1036,57 @@ function App(){
   const [formLoading,setFormLoading]=useState(false);
   const [formData,setFormData]=useState(null);
   const [formError,setFormError]=useState('');
+  const [wf3Scheduled,setWf3Scheduled]=useState(false);
   const resultRef=useRef(null);
 
   const topicTypes=lang?Object.keys(TOPICS[lang]||{}):['Grammar','Vocabulary','Reading','Mixed'];
-  // Filter topics by selected CEFR band; fall back to flat array if no CEFR
-  const topicOpts=React.useMemo(()=>{
-    if(!lang||!topicType) return [];
-    const byType=TOPICS[lang]?.[topicType];
-    if(!byType) return [];
-    if(Array.isArray(byType)) return byType;
-    // object keyed by CEFR level
-    if(cefr&&byType[cefr]) return byType[cefr];
-    // show all if no CEFR selected yet
-    return Object.values(byType).flat();
-  },[lang,topicType,cefr]);
 
-  useEffect(()=>{setTopic('');},[lang,topicType,cefr]);
+  // flat list of suggestions for selected language+type (CEFR-agnostic now)
+  const topicOpts=useMemo(()=>{
+    if(!lang||!topicType)return[];
+    const pool=TOPICS[lang]?.[topicType];
+    if(!pool)return[];
+    return Array.isArray(pool)?pool:Object.values(pool).flat();
+  },[lang,topicType]);
+
+  // resolved topic sent to API
+  const resolvedTopic=topicMode==='custom'?customTopicText.trim():topic;
+
+  useEffect(()=>{setTopic('');setCustomTopicText('');},[lang,topicType,topicMode]);
 
   const emailState=getEmailState(email,emailTouched);
 
   async function generate(){
     setEmailTouched(true);
-    if(!lang||!cefr||!topic||!numQ||!email.trim()){
-      setError('Please fill in all required fields — language, level, topic, question count, and your email address.');return;
+    if(!lang||!cefr||!resolvedTopic||!numQ||!email.trim()){
+      setError('Please fill in all required fields — language, level, topic, question count, and your email.');
+      return;
     }
     if(!isValidEmail(email)){
-      setError('Please enter a valid email address (e.g. teacher@school.com).');return;
+      setError('Please enter a valid email address (e.g. teacher@school.com).');
+      return;
     }
-    setError('');setLoading(true);setLoadingStep(0);setResult(null);setFormData(null);setFormError('');
+    setError('');setLoading(true);setLoadingStep(0);
+    setResult(null);setFormData(null);setFormError('');setWf3Scheduled(false);
 
-    // advance loading steps with delays
-    const stepTimer=setTimeout(()=>setLoadingStep(1),3500);
-    const stepTimer2=setTimeout(()=>setLoadingStep(2),6000);
+    const s1=setTimeout(()=>setLoadingStep(1),3500);
+    const s2=setTimeout(()=>setLoadingStep(2),6000);
 
     const payload={
-      language:lang,cefr_level:cefr,topic_type:topicType,topic,
-      difficulty_profile:difficulty,num_questions:parseInt(numQ),
+      language:lang,cefr_level:cefr,topic_type:topicType,
+      topic:resolvedTopic,
+      difficulty_profile:difficulty,
+      num_questions:parseInt(numQ),
       time_limit:Math.ceil(parseInt(numQ)*1.5),
       teacher_email:email.trim().toLowerCase(),
       custom_vocabulary:customVocab.trim(),
       purpose,
-      mode:'ai_only'
+      mode:'ai_only',
     };
     try{
       const res=await fetch(W1,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       const raw=await res.text();
-      if(!raw||!raw.trim())throw new Error(`Empty response (status ${res.status})`);
+      if(!raw?.trim())throw new Error(`Empty response (status ${res.status})`);
       let parsed,testId;
       try{
         const j=JSON.parse(raw);
@@ -986,63 +1094,88 @@ function App(){
         testId=row.test_id||row['Test ID']||null;
         if(row.questions&&Array.isArray(row.questions)&&row.questions.length>0){
           const qs=row.questions;
-          let qtext='';
+          let qt='';
           qs.forEach(q=>{
-            qtext+=q.number+'. '+q.question+'\n';
-            qtext+='A) '+(q.option_a||q.options?.A||'')+'\n';
-            qtext+='B) '+(q.option_b||q.options?.B||'')+'\n';
-            qtext+='C) '+(q.option_c||q.options?.C||'')+'\n';
-            qtext+='D) '+(q.option_d||q.options?.D||'')+'\n\n';
+            qt+=q.number+'. '+q.question+'\n';
+            qt+='A) '+(q.option_a||q.options?.A||'')+'\n';
+            qt+='B) '+(q.option_b||q.options?.B||'')+'\n';
+            qt+='C) '+(q.option_c||q.options?.C||'')+'\n';
+            qt+='D) '+(q.option_d||q.options?.D||'')+'\n\n';
           });
-          let aktext='ANSWER KEY:\n\n';
+          let ak='ANSWER KEY:\n\n';
           qs.forEach(q=>{
-            aktext+=q.number+'. Answer: '+(q.answer||'A')+'\n';
-            if(q.explanation)aktext+='Explanation: '+q.explanation+'\n';
-            aktext+='\n';
+            ak+=q.number+'. Answer: '+(q.answer||'A')+'\n';
+            if(q.explanation)ak+='Explanation: '+q.explanation+'\n';
+            ak+='\n';
           });
-          parsed={cleaned:qtext+'\n'+aktext,questions:qtext.trim(),answerKey:aktext.trim()};
+          parsed={cleaned:qt+'\n'+ak,questions:qt.trim(),answerKey:ak.trim()};
         }else{
           const genText=row['Generated Text']||row.generated_text||row.output||row.result||raw;
           parsed=parseTest(genText);
         }
       }catch(e){parsed=parseTest(raw);testId=null;}
-      if(!parsed.questions&&!parsed.cleaned)throw new Error('Empty response. Please try again.');
+      if(!parsed.questions&&!parsed.cleaned)throw new Error('Empty response — please try again.');
       setResult(parsed);
       setMeta({...payload,test_id:testId});
       setLoadingStep(3);
       setTimeout(()=>resultRef.current?.scrollIntoView({behavior:'smooth',block:'start'}),400);
     }catch(e){setError('Generation failed: '+e.message);}
-    finally{
-      clearTimeout(stepTimer);clearTimeout(stepTimer2);
-      setLoading(false);
+    finally{clearTimeout(s1);clearTimeout(s2);setLoading(false);}
+  }
+
+  // WF3 fire-and-forget: called internally after WF2 succeeds
+  async function scheduleAnalysis(testId,formCreatedAt){
+    try{
+      await fetch(W3,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          test_id:testId,
+          teacher_email:email.trim().toLowerCase(),
+          form_created_at:formCreatedAt,
+          // n8n Wait node can use this to delay execution by 6 hours
+          run_after: new Date(formCreatedAt + WF3_DELAY_MS).toISOString(),
+          delay_ms: WF3_DELAY_MS,
+        }),
+      });
+      setWf3Scheduled(true);
+    }catch(err){
+      // non-blocking — WF3 scheduling failure shouldn't break the teacher's flow
+      console.warn('WF3 schedule failed (non-blocking):', err.message);
     }
   }
 
   async function createForm(){
-    if(!meta?.test_id){setFormError('No Test ID found. Please regenerate.');return;}
+    if(!meta?.test_id){setFormError('No Test ID found — please regenerate.');return;}
     setFormLoading(true);setFormError('');
+    const formCreatedAt=Date.now();
     try{
       const res=await fetch(W2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({test_id:meta.test_id})});
       const data=await res.json();
       if(data.form_link)data.form_link=data.form_link.replace(/^=+/,'');
       setFormData(data);
+      // ── Auto-schedule WF3 after form is successfully created ──
+      await scheduleAnalysis(meta.test_id,formCreatedAt);
     }catch(e){setFormError('Form creation failed: '+e.message);}
     finally{setFormLoading(false);}
   }
 
   function copyLink(url){
     const clean=(url||'').replace(/^=+/,'');
-    navigator.clipboard.writeText(clean).then(()=>alert('Link copied!')).catch(()=>{
-      const el=document.createElement('textarea');el.value=clean;
-      document.body.appendChild(el);el.select();document.execCommand('copy');
-      document.body.removeChild(el);alert('Link copied!');
-    });
+    navigator.clipboard.writeText(clean)
+      .then(()=>alert('Link copied!'))
+      .catch(()=>{
+        const el=document.createElement('textarea');
+        el.value=clean;document.body.appendChild(el);
+        el.select();document.execCommand('copy');
+        document.body.removeChild(el);alert('Link copied!');
+      });
   }
 
   const langData=[
     {id:'French',flag:'🇫🇷',native:'Français'},
     {id:'German',flag:'🇩🇪',native:'Deutsch'},
-    {id:'English',flag:'🇬🇧',native:'English EFL'}
+    {id:'English',flag:'🇬🇧',native:'English EFL'},
   ];
 
   return(
@@ -1051,7 +1184,7 @@ function App(){
     <nav className="nav">
       <div className="nav-logo">
         <div className="nav-crest">T</div>
-        <span className="nav-brand">MTtst <em>(Teacher support Tool )</em></span>
+        <span className="nav-brand">MYtst <em>(Teacher Support Tool)</em></span>
       </div>
       <div className="nav-right">
         <div className="nav-langs">
@@ -1065,27 +1198,15 @@ function App(){
     <div className="hero">
       <div className="hero-left">
         <div className="hero-eyebrow a1">For Language Educators</div>
-        <h1 className="hero-h1 a2">
-          Create a test<br/>
-          in <em>30 seconds.</em>
-        </h1>
+        <h1 className="hero-h1 a2">Create a test<br/>in <em>30 seconds.</em></h1>
         <div className="hero-pipeline a3">
-          <div className="hero-pipeline-item">
-            <span className="hero-pipeline-bullet"/>
-            <span>Create a test in 30 seconds.</span>
-          </div>
-          <div className="hero-pipeline-item">
-            <span className="hero-pipeline-bullet"/>
-            <span>Send it via Google Forms.</span>
-          </div>
-          <div className="hero-pipeline-item">
-            <span className="hero-pipeline-bullet"/>
-            <span>Get student performance insights automatically.</span>
-          </div>
+          {['Create a test in 30 seconds.','Send it via Google Forms.','Get student performance insights automatically.'].map((t,i)=>(
+            <div key={i} className="hero-pipeline-item">
+              <span className="hero-pipeline-bullet"/><span>{t}</span>
+            </div>
+          ))}
         </div>
-        <p className="hero-sub a3">
-          Built for language teachers — no manual checking, no setup.
-        </p>
+        <p className="hero-sub a3">Built for language teachers — no manual checking, no setup.</p>
         <div className="hero-trust a4">
           <span className="hero-trust-dot"/>
           <span>Save 2–3 hours per test · No manual checking needed</span>
@@ -1115,25 +1236,15 @@ function App(){
     {/* FLOW STRIP */}
     <div className="flow-strip">
       <div className="flow-strip-inner">
-        <div className="flow-step highlight">
-          <span className="flow-step-icon">⚡</span>
-          <span className="flow-step-label">Generate</span>
-        </div>
-        <span className="flow-arrow">→</span>
-        <div className="flow-step highlight">
-          <span className="flow-step-icon">📋</span>
-          <span className="flow-step-label">Google Form</span>
-        </div>
-        <span className="flow-arrow">→</span>
-        <div className="flow-step highlight">
-          <span className="flow-step-icon">✏️</span>
-          <span className="flow-step-label">Students Attempt</span>
-        </div>
-        <span className="flow-arrow">→</span>
-        <div className="flow-step highlight">
-          <span className="flow-step-icon">📊</span>
-          <span className="flow-step-label">Insights in Email</span>
-        </div>
+        {[['⚡','Generate'],['📋','Google Form'],['✏️','Students Attempt'],['📊','Insights in Email']].map(([icon,label],i,arr)=>(
+          <React.Fragment key={label}>
+            <div className="flow-step highlight">
+              <span className="flow-step-icon">{icon}</span>
+              <span className="flow-step-label">{label}</span>
+            </div>
+            {i<arr.length-1&&<span className="flow-arrow">→</span>}
+          </React.Fragment>
+        ))}
       </div>
     </div>
 
@@ -1146,7 +1257,6 @@ function App(){
           <div>
             <div className="card-title">I. Select Language & Level</div>
             <div className="card-sub">Choose the language you teach and your students' CEFR proficiency level</div>
-            <div className="card-hint">We generate CEFR-aligned questions based on your selection</div>
           </div>
         </div>
         <div className="card-body">
@@ -1182,33 +1292,82 @@ function App(){
         <div className="card-hd">
           <div>
             <div className="card-title">II. Choose Topic</div>
-            <div className="card-sub">Choose what you recently taught — we'll build targeted questions</div>
+            <div className="card-sub">Pick from common areas or type exactly what you taught this week</div>
           </div>
         </div>
         <div className="card-body">
-          <div className="fg" style={{marginBottom:'20px'}}>
-            <div>
-              <label className="fl">Topic Type <span>*</span></label>
-              <select className="ti" value={topicType} onChange={e=>{setTopicType(e.target.value);setTopic('');}}>
-                {topicTypes.map(t=><option key={t}>{t}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className="fl">Specific Topic <span>*</span></label>
-              <select className="ti" value={topic} onChange={e=>setTopic(e.target.value)} disabled={!lang}>
-                <option value="">{lang?(cefr?`Select a topic for ${cefr}…`:'Select level first'):'Select language first'}</option>
-                {topicOpts.map(t=><option key={t}>{t}</option>)}
-              </select>
+
+          {/* Topic type selector */}
+          <div style={{marginBottom:'20px'}}>
+            <label className="fl" style={{marginBottom:'10px'}}>Topic Area <span>*</span></label>
+            <div style={{display:'flex',gap:'8px',flexWrap:'wrap'}}>
+              {topicTypes.map(t=>(
+                <button key={t} onClick={()=>{setTopicType(t);setTopic('');setCustomTopicText('');}}
+                  style={{
+                    padding:'8px 16px',borderRadius:'2px',cursor:'pointer',
+                    fontFamily:'var(--ff)',fontSize:'11px',letterSpacing:'1.5px',
+                    border:topicType===t?'1px solid var(--forest)':'1px solid var(--linen)',
+                    background:topicType===t?'var(--forest)':'var(--cream)',
+                    color:topicType===t?'var(--gold)':'var(--muted)',
+                    boxShadow:topicType===t?'1px 1px 0 var(--gold)':'1px 1px 0 var(--linen2)',
+                    transition:'all 0.15s',textTransform:'uppercase',
+                  }}
+                >{t}</button>
+              ))}
             </div>
           </div>
 
-          <div className="ff-col">
-            <label className="fl">Custom Vocabulary / Content <em>&nbsp;— optional, paste words or phrases you taught this week</em></label>
-            <textarea className="ti" placeholder="e.g. past tense verbs, travel vocabulary, classroom phrases…" value={customVocab} onChange={e=>setCustomVocab(e.target.value)}/>
+          {/* Topic mode toggle */}
+          <div style={{marginBottom:'16px'}}>
+            <label className="fl" style={{marginBottom:'8px'}}>How would you like to specify the topic? <span>*</span></label>
+            <div className="topic-mode-tabs">
+              <button className={`topic-mode-tab ${topicMode==='suggest'?'active':''}`} onClick={()=>setTopicMode('suggest')}>
+                📋 Pick from list
+              </button>
+              <button className={`topic-mode-tab ${topicMode==='custom'?'active':''}`} onClick={()=>setTopicMode('custom')}>
+                ✏️ Type my own topic
+              </button>
+            </div>
+          </div>
+
+          {topicMode==='suggest'?(
+            <div>
+              <label className="fl">Select Topic <span>*</span> <em>— {topicOpts.length} options available</em></label>
+              <select className="ti" value={topic} onChange={e=>setTopic(e.target.value)} disabled={!lang}>
+                <option value="">{lang?`Choose a ${topicType.toLowerCase()} topic…`:'Select a language first'}</option>
+                {topicOpts.map(t=><option key={t}>{t}</option>)}
+              </select>
+              <span className="field-hint warn-hint" style={{color:'var(--muted2)'}}>
+                ✦ Don't see your topic? Switch to "Type my own" above.
+              </span>
+            </div>
+          ):(
+            <div>
+              <label className="fl">Your Topic <span>*</span> <em>— describe exactly what you taught</em></label>
+              <input
+                className="ti"
+                type="text"
+                placeholder={
+                  lang==='French'?'e.g. Le subjonctif avec les expressions de doute…':
+                  lang==='German'?'e.g. Trennbare Verben mit Zeitangaben…':
+                  'e.g. Present perfect with "since" and "for"…'
+                }
+                value={customTopicText}
+                onChange={e=>setCustomTopicText(e.target.value)}
+              />
+              <span className="field-hint" style={{color:'var(--muted2)'}}>
+                ✦ Be as specific as you like — the AI will build questions around exactly what you describe.
+              </span>
+            </div>
+          )}
+
+          <div style={{marginTop:'24px'}}>
+            <label className="fl">Custom Vocabulary / Content <em>&nbsp;— optional: words or phrases from your last lesson</em></label>
+            <textarea className="ti" placeholder="e.g. avoir besoin de, se souvenir de, the verbs we practised on Monday…" value={customVocab} onChange={e=>setCustomVocab(e.target.value)}/>
             {customVocab.trim()&&(
-              <div className="spell-note">
+              <div className="spell-note" style={{marginTop:'10px'}}>
                 <span className="spell-note-icon">✦</span>
-                <span className="spell-note-text">Your vocabulary will be spell-checked via Claude before inclusion. Any unrecognisable words will be flagged back to you before the test generates.</span>
+                <span className="spell-note-text">Your vocabulary will be incorporated into the generated questions wherever relevant.</span>
               </div>
             )}
           </div>
@@ -1220,26 +1379,24 @@ function App(){
         <div className="card-hd">
           <div>
             <div className="card-title">III. Test Settings</div>
-            <div className="card-sub">Configure difficulty profile, purpose, question count, and delivery</div>
+            <div className="card-sub">Configure difficulty, purpose, question count, and delivery</div>
           </div>
         </div>
         <div className="card-body">
 
-          {/* Purpose selector */}
           <div style={{marginBottom:'24px'}}>
             <label className="fl" style={{marginBottom:'10px'}}>Purpose <span>*</span></label>
             <div style={{display:'flex',gap:'8px',flexWrap:'wrap'}}>
               {PURPOSE.map(p=>(
-                <button key={p}
-                  onClick={()=>setPurpose(p)}
+                <button key={p} onClick={()=>setPurpose(p)}
                   style={{
                     padding:'8px 16px',borderRadius:'2px',cursor:'pointer',
                     fontFamily:'var(--ff)',fontSize:'12px',letterSpacing:'1px',
-                    border: purpose===p ? '1px solid var(--gold)' : '1px solid var(--linen)',
-                    background: purpose===p ? 'var(--gold-dim)' : 'var(--cream)',
-                    color: purpose===p ? 'var(--gold)' : 'var(--muted)',
-                    boxShadow: purpose===p ? '1px 1px 0 var(--gold)' : '1px 1px 0 var(--linen2)',
-                    transition:'all 0.15s'
+                    border:purpose===p?'1px solid var(--gold)':'1px solid var(--linen)',
+                    background:purpose===p?'var(--gold-dim)':'var(--cream)',
+                    color:purpose===p?'var(--gold)':'var(--muted)',
+                    boxShadow:purpose===p?'1px 1px 0 var(--gold)':'1px 1px 0 var(--linen2)',
+                    transition:'all 0.15s',
                   }}
                 >{p}</button>
               ))}
@@ -1261,33 +1418,28 @@ function App(){
 
           <div className="div"/>
 
-          {/* Trust block */}
           <div className="trust-strip">
             <span className="trust-strip-icon">🕒</span>
-            <span className="trust-strip-text"><strong>Save 2–3 hours per test.</strong> No manual checking needed — student responses are marked automatically and insights land in your email.</span>
+            <span className="trust-strip-text"><strong>Save 2–3 hours per test.</strong> No manual marking — student responses are auto-graded and a performance report lands in your inbox 6 hours after the form goes live.</span>
           </div>
 
           <div className="fg">
             <div>
               <label className="fl">No. of Questions <span>*</span></label>
-              <input className="ti" type="number" placeholder="e.g. 15" min="5" max="40" value={numQ} onChange={e=>setNumQ(e.target.value)}/>
+              <input className="ti" type="number" placeholder="e.g. 15" min="5" max="40"
+                value={numQ} onChange={e=>setNumQ(e.target.value)}/>
             </div>
             <div>
-              <label className="fl">Your Email <span>*</span> <em>— test + student insights sent here</em></label>
+              <label className="fl">Your Email <span>*</span> <em>— test + insights sent here</em></label>
               <input
                 className={`ti ${emailState==='invalid'?'invalid':emailState==='verified'?'valid':''}`}
-                type="email"
-                placeholder="teacher@school.com"
+                type="email" placeholder="teacher@school.com"
                 value={email}
                 onChange={e=>setEmail(e.target.value)}
                 onBlur={()=>setEmailTouched(true)}
               />
-              {emailState==='invalid'&&(
-                <span className="field-hint err-hint">✦ Please enter a valid email address</span>
-              )}
-              {emailState==='verified'&&(
-                <span className="field-hint ok-hint">✓ Verified — trial access enabled</span>
-              )}
+              {emailState==='invalid'&&<span className="field-hint err-hint">✦ Please enter a valid email address</span>}
+              {emailState==='verified'&&<span className="field-hint ok-hint">✓ Verified — trial access enabled</span>}
             </div>
           </div>
 
@@ -1310,9 +1462,12 @@ function App(){
         <div className="card" ref={resultRef}>
           <div className="res-hd">
             <div>
-              <div className="res-title">Your Test + Delivery Setup is Ready <span className="badge-ok" style={{marginLeft:'12px'}}>✓ Ready</span></div>
+              <div className="res-title">
+                Your Test is Ready&nbsp;
+                <span className="badge-ok">✓ Ready</span>
+              </div>
               <div style={{fontFamily:'var(--ffi)',fontSize:'13px',fontStyle:'italic',color:'var(--muted)',marginTop:'4px'}}>
-                <em>{lang}</em> · {cefr} · {topic}
+                <em>{lang}</em> · {cefr} · {resolvedTopic}
               </div>
             </div>
             <div style={{display:'flex',gap:'8px',flexWrap:'wrap'}}>
@@ -1320,28 +1475,27 @@ function App(){
                 const b=new Blob([result.cleaned],{type:'text/plain'});
                 const a=document.createElement('a');
                 a.href=URL.createObjectURL(b);
-                a.download=`${lang}_${cefr}_${topic.replace(/\s+/g,'_')}.txt`;a.click();
+                a.download=`${lang}_${cefr}_test.txt`;a.click();
               }}>⬇ Download</button>
               <button className="btn-s" onClick={()=>copyLink(result.cleaned)}>⎘ Copy</button>
             </div>
           </div>
 
-          {/* Delivery confirmation */}
           <div className="delivery-confirm">
             <div className="delivery-confirm-row">
               <span className="delivery-confirm-icon">✅</span>
-              <span>Your test is ready</span>
+              <span>Questions generated — review them below before creating the form</span>
             </div>
             <div className="delivery-confirm-row">
               <span className="delivery-confirm-icon">📊</span>
-              <span>You'll receive student performance insights after responses come in</span>
+              <span>Analysis report will be emailed to you 6 hours after the form is created</span>
             </div>
           </div>
 
           <div className="meta-row">
-            {[lang,cefr,topicType,topic,purpose,
+            {[lang,cefr,topicType,resolvedTopic,purpose,
               DIFFICULTIES.find(d=>d.id===difficulty)?.name||difficulty,
-              `${meta?.num_questions} Questions`
+              `${meta?.num_questions} Questions`,
             ].filter(Boolean).map(v=>(
               <span key={v} className={`mc ${v===lang?'gold':v===cefr?'forest':''}`}>{v}</span>
             ))}
@@ -1356,26 +1510,27 @@ function App(){
 
           <div className="tc">
             {activeTab==='questions'&&(
-              result.questions&&result.questions.trim()
-                ? (renderQuestions(result.questions)||<div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.questions)}}/>)
-                : <p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>No questions found. Please regenerate.</p>
+              result.questions?.trim()
+                ?(renderQuestions(result.questions)||<div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.questions)}}/>)
+                :<p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>No questions found — please regenerate.</p>
             )}
             {activeTab==='answerkey'&&(
-              result.answerKey&&result.answerKey.trim()
-                ? (renderAnswerKey(result.answerKey)||<div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.answerKey)}}/>)
-                : <p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>Answer key not found. Please regenerate.</p>
+              result.answerKey?.trim()
+                ?(renderAnswerKey(result.answerKey)||<div className="md-out" dangerouslySetInnerHTML={{__html:marked.parse(result.answerKey)}}/>)
+                :<p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>Answer key not found — please regenerate.</p>
             )}
             {activeTab==='full'&&(
               renderFullPaper(result)||
-              <p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>Nothing to display. Please regenerate.</p>
+              <p style={{fontFamily:'var(--ffi)',fontStyle:'italic',color:'var(--muted)',fontSize:'14px'}}>Nothing to display — please regenerate.</p>
             )}
           </div>
           <div style={{height:'32px',background:'linear-gradient(transparent, var(--parch))',marginTop:'-32px',pointerEvents:'none',position:'sticky',bottom:0}}/>
 
+          {/* Form panel — manual, teacher-triggered */}
           <div className="fp">
             <div>
               <div className="fp-title">Deliver via Google Form</div>
-              <div className="fp-sub">Creates a timed quiz with automatic marking — share the link with your students</div>
+              <div className="fp-sub">Happy with the questions? Create a self-marking quiz and share the link.</div>
             </div>
             <div style={{display:'flex',gap:'8px',alignItems:'center',flexWrap:'wrap'}}>
               {!formData&&(
@@ -1385,7 +1540,7 @@ function App(){
               )}
               {formData?.form_link&&(
                 <>
-                  <a className="btn-s forest" href={(formData.form_link||'').replace(/^=+/,'')} target="_blank">↗ Open Form</a>
+                  <a className="btn-s forest" href={(formData.form_link||'').replace(/^=+/,'')} target="_blank" rel="noreferrer">↗ Open Form</a>
                   <button className="btn-s gold" onClick={()=>copyLink(formData.form_link)}>⎘ Copy Link</button>
                 </>
               )}
@@ -1393,14 +1548,35 @@ function App(){
           </div>
 
           {formData?.form_link&&(
-            <div style={{padding:'0 28px 20px'}}>
+            <div style={{padding:'0 28px 8px'}}>
               <div className="fl-box">
                 <span className="fl-url">{(formData.form_link||'').replace(/^=+/,'')}</span>
-                {formData.total_questions&&<span style={{fontFamily:'var(--ff)',fontSize:'9px',color:'var(--green)',letterSpacing:'1.5px',textTransform:'uppercase',whiteSpace:'nowrap'}}>{formData.total_questions} questions</span>}
+                {formData.total_questions&&(
+                  <span style={{fontFamily:'var(--ff)',fontSize:'9px',color:'var(--green)',letterSpacing:'1.5px',textTransform:'uppercase',whiteSpace:'nowrap'}}>
+                    {formData.total_questions} questions
+                  </span>
+                )}
               </div>
             </div>
           )}
-          {formError&&<div style={{padding:'0 28px 16px'}}><div className="err"><span>✦</span><span>{formError}</span></div></div>}
+
+          {/* WF3 scheduled confirmation */}
+          {wf3Scheduled&&(
+            <div style={{padding:'0 28px 20px'}}>
+              <div className="wf3-notice">
+                <span className="wf3-notice-icon">📅</span>
+                <div className="wf3-notice-text">
+                  <strong>Analysis report scheduled.</strong> Student responses will be collected and a performance summary will be emailed to <strong>{email.trim().toLowerCase()}</strong> 6 hours from now — once students have had time to complete the quiz.
+                </div>
+              </div>
+            </div>
+          )}
+
+          {formError&&(
+            <div style={{padding:'0 28px 16px'}}>
+              <div className="err"><span>✦</span><span>{formError}</span></div>
+            </div>
+          )}
         </div>
       )}
 
@@ -1414,9 +1590,9 @@ function App(){
       </div>
       <div className="how-grid">
         {[
-          {n:'I',icon:'🖋',title:'Configure',desc:'Choose your language, CEFR level, topic type, and specific grammar or vocabulary focus. Topics are filtered to your students\' exact level. Optionally add words from your last lesson.'},
-          {n:'II',icon:'📜',title:'Generate',desc:'The system builds a calibrated prompt and calls Claude AI, which composes MCQ questions suited precisely to your students\' level and your topic — in under 30 seconds.'},
-          {n:'III',icon:'📬',title:'Deliver & Track',desc:'One click creates a self-marking Google Form quiz. Share the link with students, collect responses, and receive a full performance report — straight to your inbox.'}
+          {n:'I',icon:'🖋',title:'Configure',desc:'Choose your language, CEFR level, topic area, and specific focus — or type exactly what you taught. Optionally add vocabulary from your last lesson.'},
+          {n:'II',icon:'📜',title:'Generate & Review',desc:'Claude AI composes CEFR-calibrated MCQs in under 30 seconds. Review the questions, check the answer key, and only create the form when you\'re satisfied.'},
+          {n:'III',icon:'📬',title:'Deliver & Track',desc:'One click creates a self-marking Google Form. Share the link, collect responses, and receive a full performance report in your inbox — automatically, 6 hours later.'},
         ].map(c=>(
           <div key={c.n} className="how-card">
             <div className="how-n">Step {c.n}</div>
@@ -1431,7 +1607,7 @@ function App(){
     <div className="ornament">✦ ✦ ✦</div>
 
     <footer className="footer">
-      <div className="footer-l">MYtst — Language Assessment Studio · For French, German & English EFL educators</div>
+      <div className="footer-l">MYtst — Language Assessment Studio · French, German & English EFL</div>
       <div className="footer-r"><div className="footer-dot"/>System Live</div>
     </footer>
     </>
